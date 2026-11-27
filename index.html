@@ -44,7 +44,7 @@ body.dark .tabs button.on{color:#10201a}
 .tabs button,.days button{display:flex;align-items:center;justify-content:center;padding-bottom:7px;line-height:1}
 .days button{padding-bottom:5px}
 #ctl small{padding-bottom:5px}
-#ctl .fz svg text{transform:translateY(-1px)}
+
 .top{gap:8px;margin-bottom:6px}.top .tabs{flex:1;margin:0}.tabs button{height:36px!important;font-size:18px!important}
 .ic{width:36px!important;height:36px!important;flex:none}svg.i{width:20px;height:20px}
 header{padding:8px 12px 2px}.days button{height:32px;font-size:13px}.days{padding-bottom:6px}
@@ -65,17 +65,31 @@ header{padding:8px 8px 8px}
 .ic.sm{width:34px;height:34px;flex:none}.ic.sm svg.i{width:19px;height:19px}
 .row .days{flex:1 1 0;min-width:0;padding:0;gap:2px}
 .row .days button{height:34px;font-size:13.5px;border-radius:12px}
+
+#info{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;opacity:.55;font:italic 700 12px/18px Georgia,serif;text-align:center;color:inherit;text-decoration:none;margin-inline-start:2px}
+#ctl .fz{background:var(--btn)!important;color:var(--btnink)!important;width:42px!important;height:42px!important}
+#ctl .fz svg.i{width:28px;height:28px}
+#ctl .fz svg text{fill:currentColor}#ctl .fz svg path{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
 </style></head><body><div id="app">
 <header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button></div></header>
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"></div>
 </div>
-<div id="ctl"><button id="fminus" class="fz" aria-label="أصغر"><svg class="i" viewBox="0 0 28 24"><text x="12" y="19" font-size="17" text-anchor="middle">أ</text><path d="M20 12h6"/></svg></button><button id="fplus" class="fz" aria-label="أكبر"><svg class="i" viewBox="0 0 28 24"><text x="11" y="20" font-size="22" text-anchor="middle">أ</text><path d="M20 12h6M23 9v6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small></div></div>
+<div id="ctl"><button id="fminus" class="fz" aria-label="أصغر"><svg class="i" viewBox="0 0 26 26"><text x="10" y="19" font-size="16" text-anchor="middle">أ</text><path d="M17 13h6"/></svg></button><button id="fplus" class="fz" aria-label="أكبر"><svg class="i" viewBox="0 0 26 26"><text x="9.5" y="22" font-size="23" text-anchor="middle">أ</text><path d="M17 13h6M20 10v6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص">i</a></div></div>
 <script src="data.js"></script>
 <script>
 const P=new URLSearchParams(location.search);
 const ST={get(k,d){try{const v=localStorage.getItem('awrad.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('awrad.'+k,JSON.stringify(v))}catch(e){}}};
+const CAIRO={lat:30.0444,lon:31.2357};
+function prayerMs(y,m,d){const rad=Math.PI/180,jd=Date.UTC(y,m-1,d,12)/864e5+2440587.5,n=jd-2451545,L=(280.46+.9856474*n)%360,g=((357.528+.9856003*n)%360)*rad,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,eps=(23.439-4e-7*n)*rad,dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),eqt=((L*rad-ra)/rad+540)%360-180,noon=12-CAIRO.lon/15-eqt/15,la=CAIRO.lat*rad,ha=a=>Math.acos((Math.sin(a)-Math.sin(la)*Math.sin(dec))/(Math.cos(la)*Math.cos(dec)))/rad/15,fajr=noon-ha(-19.5*rad),asr=noon+ha(Math.atan(1/(1+Math.tan(Math.abs(la-dec)))) ),t=h=>Date.UTC(y,m-1,d)+h*36e5;return{fajr:t(fajr),asr:t(asr)}}
+
+const NIGHT_BELONGS_TO_SAME_WEEKDAY=true;
+function autoSlot(now){const f=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',weekday:'short'}).formatToParts(now),g=t=>f.find(x=>x.type==t).value,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),p=prayerMs(+g('year'),+g('month'),+g('day'));
+ if(now<p.fajr)return NIGHT_BELONGS_TO_SAME_WEEKDAY?{day:(wd+6)%7,part:'night'}:{day:wd,part:'night'};
+ if(now<p.asr)return{day:wd,part:'day'};
+ return NIGHT_BELONGS_TO_SAME_WEEKDAY?{day:wd,part:'night'}:{day:(wd+1)%7,part:'night'}}
 let day=P.has('day')?+P.get('day'):ST.get('day',0),part=P.get('part')||ST.get('part','night'),speed=ST.get('speed',3),run=false,fs=P.has('fs')?+P.get('fs'):ST.get('fs',24);
 if(P.has('dark')?P.get('dark'):ST.get('dark',matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark');
+if(!P.has('day')&&!P.has('part')){const a=autoSlot(Date.now());day=a.day;part=a.part}
 const sc=document.getElementById('scroll');
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function fitT(){document.querySelectorAll('#scroll h2').forEach(h=>{const sp=h.firstElementChild;if(!sp)return;sp.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const av=h.clientWidth-104-28;let n=0;while(sp.scrollWidth>av&&f>9&&n++<60){f-=.5;sp.style.fontSize=f+'px'}})}
@@ -87,8 +101,9 @@ function drawFrame(){const f=document.getElementById('frame'),W=f.clientWidth,H=
  const T=18,m=2,K=T+m;
  const flower=(cx,cy,r)=>`<g transform="translate(${cx} ${cy})">${[0,60,120,180,240,300].map(a=>`<ellipse rx="${r*.36}" ry="${r*.62}" cy="${-r*.55}" transform="rotate(${a})" fill="var(--fp)" stroke="var(--fd)" stroke-width=".6"/>`).join('')}<circle r="${r*.3}" fill="var(--fw)" stroke="var(--fd)" stroke-width=".5"/></g>`;
  o.setAttribute('viewBox',`0 0 ${W} ${H}`);
- o.innerHTML=`<defs><pattern id="pt" width="18" height="18" patternUnits="userSpaceOnUse" x="${m}" y="${m}"><rect width="18" height="18" fill="var(--fg)"/><path d="M0 9Q4.5 0 9 9T18 9M0 9Q4.5 18 9 9T18 9" fill="none" stroke="var(--fw)" stroke-width="1"/><path d="M0 0Q9 5 18 0M0 18Q9 13 18 18" fill="none" stroke="var(--fd)" stroke-width=".9"/>${flower(9,9,5.6)}<circle cx="0" cy="9" r="1.3" fill="var(--fp)"/><circle cx="18" cy="9" r="1.3" fill="var(--fp)"/></pattern></defs>
+ o.innerHTML=`<defs><pattern id="pt" width="18" height="18" patternUnits="userSpaceOnUse" x="${m}" y="${m}"><rect width="18" height="18" fill="var(--fg)"/><path d="M0 9Q4.5 0 9 9T18 9M0 9Q4.5 18 9 9T18 9" fill="none" stroke="var(--fw)" stroke-width="1"/><path d="M0 0Q9 5 18 0M0 18Q9 13 18 18" fill="none" stroke="var(--fd)" stroke-width=".9"/>${flower(9,9,5.6)}<circle cx="0" cy="9" r="1.3" fill="var(--fp)"/><circle cx="18" cy="9" r="1.3" fill="var(--fp)"/></pattern><pattern id="pt2" width="18" height="18" patternUnits="userSpaceOnUse" x="${W-K}" y="${m}"><rect width="18" height="18" fill="var(--fg)"/><path d="M0 9Q4.5 0 9 9T18 9M0 9Q4.5 18 9 9T18 9" fill="none" stroke="var(--fw)" stroke-width="1"/><path d="M0 0Q9 5 18 0M0 18Q9 13 18 18" fill="none" stroke="var(--fd)" stroke-width=".9"/>${flower(9,9,5.6)}<circle cx="0" cy="9" r="1.3" fill="var(--fp)"/><circle cx="18" cy="9" r="1.3" fill="var(--fp)"/></pattern></defs>
  <path d="M${m} ${m}H${W-m}V${H-m}H${m}Z M${K} ${K}V${H-K}H${W-K}V${K}Z" fill="url(#pt)" fill-rule="evenodd"/>
+ <rect x="${W-K}" y="${K}" width="${T}" height="${H-2*K}" fill="url(#pt2)"/>
  <rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="var(--fd)" stroke-width="2.4"/>
  <rect x="${K}" y="${K}" width="${W-2*K}" height="${H-2*K}" fill="none" stroke="var(--fd)" stroke-width="2.2"/>
  <rect x="${K+2.5}" y="${K+2.5}" width="${W-2*K-5}" height="${H-2*K-5}" fill="none" stroke="var(--fp)" stroke-width="2"/>
@@ -99,19 +114,20 @@ const SH=['أحد','اثنين','ثلاث','أربعاء','خميس','جمعة',
 function render(keep){ST.set('day',day);ST.set('part',part);ptg.innerHTML=part=='night'?NIGHT:DAYI;ptg.title=part=='night'?'ليل':'نهار';
  days.innerHTML=DATA.map((d,i)=>`<button class="${i==day?'on':''}" onclick="day=${i};render()">${SH[i]}</button>`).join('');
  const t=(part=='night'?'ليلة ':'نهار ')+fx(DATA[day].name);
- sc.innerHTML=`<div class="sec"><h2 style="font-size:calc(var(--fs) + 4px)"><span>${t}</span></h2></div>`+DATA[day].parts[part].map(([h,L])=>`<div class="sec"><h2><span>${h}</span></h2><p>${L.join(h=='الصلوات'?' ':' <span class="sp">۞</span> ')}</p></div>`).join('')+'<div class="cr">نص الآيات: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> · الخط: Amiri Quran · <a href="credits.html">التراخيص</a></div>';sc.scrollTop=0;pos=0;fitT()}
+ sc.innerHTML=`<div class="sec"><h2 style="font-size:calc(var(--fs) + 4px)"><span>${t}</span></h2></div>`+DATA[day].parts[part].map(([h,L])=>`<div class="sec"><h2><span>${h}</span></h2><p>${L.join(h=='الصلوات'?' ':' <span class="sp">۞</span> ')}</p></div>`).join('');sc.scrollTop=0;pos=0;fitT()}
 ptg.onclick=()=>{part=part=='night'?'day':'night';render()};
 theme.onclick=()=>{document.body.classList.toggle('dark');setTheme()};
 fminus.onclick=()=>{fs=Math.max(16,fs-2);applyFs()};fplus.onclick=()=>{fs=Math.min(40,fs+2);applyFs()};
 let pos=0,last=0,lock=null;
 function tick(t){if(run){const dt=Math.min(64,t-last);pos+=speed*10*dt/1000;const mx=sc.scrollHeight-sc.clientHeight;if(pos>=mx){pos=mx;run=false;setPlay()}sc.scrollTop=pos}last=t;requestAnimationFrame(tick)}
-sc.addEventListener('scroll',()=>{if(!run||Math.abs(sc.scrollTop-pos)>2)pos=sc.scrollTop;ST.set('sp.'+day+part,Math.round(sc.scrollTop))},{passive:true});
+sc.addEventListener('scroll',()=>{if(!run||Math.abs(sc.scrollTop-pos)>2)pos=sc.scrollTop;ST.set('sp.'+day+part,Math.round(sc.scrollTop));ST.set('last',{day,part,t:Date.now()})},{passive:true});
 sc.addEventListener('touchstart',()=>{pos=sc.scrollTop},{passive:true});
 async function wl(on){try{if(on&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen')}else if(lock){lock.release();lock=null}}catch(e){}}
 play.onclick=()=>{run=!run;pos=sc.scrollTop;setPlay();wl(run)};
 slow.onclick=()=>{speed=Math.max(1,speed-1);ST.set('speed',speed);spd.textContent='سرعة '+ar(speed)};
 fast.onclick=()=>{speed=Math.min(10,speed+1);ST.set('speed',speed);spd.textContent='سرعة '+ar(speed)};
-spd.textContent='سرعة '+ar(speed);applyFs();setTheme();render();{const sv=P.get('scroll')?+P.get('scroll'):ST.get('sp.'+day+part,0);requestAnimationFrame(()=>{sc.scrollTop=sv;pos=sv})}if(P.get('play')){run=true}setPlay();drawFrame();
+spd.textContent='سرعة '+ar(speed);applyFs();setTheme();render();{const L0=ST.get('last',null),same=L0&&L0.day==day&&L0.part==part&&Date.now()-L0.t<108e5;const sv=P.get('scroll')?+P.get('scroll'):(same?ST.get('sp.'+day+part,0):0);requestAnimationFrame(()=>{sc.scrollTop=sv;pos=sv})}if(P.get('play')){run=true}setPlay();drawFrame();
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>18e5&&!run&&!P.has('day')){const a=autoSlot(Date.now());if(a.day!=day||a.part!=part){day=a.day;part=a.part;render()}}});
 requestAnimationFrame(tick);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script></body></html>
