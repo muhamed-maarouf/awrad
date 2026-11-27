@@ -82,7 +82,7 @@ const ST={get(k,d){try{const v=localStorage.getItem('awrad.'+k);return v===null?
 const CAIRO={lat:30.0444,lon:31.2357};
 function prayerMs(y,m,d){const rad=Math.PI/180,jd=Date.UTC(y,m-1,d,12)/864e5+2440587.5,n=jd-2451545,L=(280.46+.9856474*n)%360,g=((357.528+.9856003*n)%360)*rad,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,eps=(23.439-4e-7*n)*rad,dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),eqt=((L*rad-ra)/rad+540)%360-180,noon=12-CAIRO.lon/15-eqt/15,la=CAIRO.lat*rad,ha=a=>Math.acos((Math.sin(a)-Math.sin(la)*Math.sin(dec))/(Math.cos(la)*Math.cos(dec)))/rad/15,fajr=noon-ha(-19.5*rad),asr=noon+ha(Math.atan(1/(1+Math.tan(Math.abs(la-dec)))) ),t=h=>Date.UTC(y,m-1,d)+h*36e5;return{fajr:t(fajr),asr:t(asr)}}
 
-const NIGHT_BELONGS_TO_SAME_WEEKDAY=true;
+const NIGHT_BELONGS_TO_SAME_WEEKDAY=false;
 function autoSlot(now){const f=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',weekday:'short'}).formatToParts(now),g=t=>f.find(x=>x.type==t).value,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),p=prayerMs(+g('year'),+g('month'),+g('day'));
  if(now<p.fajr)return NIGHT_BELONGS_TO_SAME_WEEKDAY?{day:(wd+6)%7,part:'night'}:{day:wd,part:'night'};
  if(now<p.asr)return{day:wd,part:'day'};
