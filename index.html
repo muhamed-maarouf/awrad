@@ -1,0 +1,104 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأوراد</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f5a3f">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الأوراد">
+<style>
+@font-face{font-family:"Amiri Quran";src:url(AmiriQuran.ttf);font-display:block}
+:root{--bg:#efe2c2;--paper:#f8f0da;--ink:#2a2118;--green:#1f5a3f;--gold:#a57c2b;--vs:#15442f;--band:#e6d6a8;--bar:#1f5a3f;--barink:#f8f0da;--btn:#f8f0da;--btnink:#1f5a3f;--fs:24px}
+body.dark{--bg:#0f1a16;--paper:#16231e;--ink:#e8dfc6;--green:#8fcfa8;--gold:#c9a24a;--vs:#f0d98f;--band:#22362d;--bar:#223a30;--barink:#e8dfc6;--btn:#c9a24a;--btnink:#10201a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body,button,input{font-family:"Amiri Quran",serif}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:auto;position:relative}
+header{padding:10px 12px 4px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.title{color:var(--green);font-size:26px;line-height:1.3}
+.ic{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:var(--paper);color:var(--green);display:flex;align-items:center;justify-content:center}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:flex;margin:6px 0;border:1.5px solid var(--gold);border-radius:22px;overflow:hidden;background:var(--paper)}
+.tabs button{flex:1;font-size:20px;height:44px;border:0;background:none;color:var(--green)}
+.tabs button.on{background:var(--green);color:var(--paper)}
+body.dark .tabs button.on{color:#10201a}
+.days{display:flex;gap:4px;padding:2px 0 8px}
+.days button{flex:1 1 0;min-width:0;height:36px;font-size:14px;line-height:1;padding:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0;border-radius:16px;border:1.5px solid var(--gold);background:var(--paper);color:var(--green);white-space:nowrap}
+.days button.on{background:var(--gold);color:#fff8e6}
+#frame{flex:1;margin:0 10px 8px;position:relative;min-height:0}
+#frame svg.orn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#frame .bgp{position:absolute;inset:12px;background:var(--paper)}
+#scroll{position:absolute;inset:18px 15px;overflow-y:auto;padding:8px 4px 24px;scrollbar-width:none}
+#scroll::-webkit-scrollbar{display:none}
+.sec{margin:0 0 14px}
+.sec h2{font-weight:400;font-size:calc(var(--fs) - 1px);color:var(--green);text-align:center;margin:8px 0 10px;padding:3px 0;background:linear-gradient(90deg,transparent,var(--band),transparent);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.sec p{font-size:var(--fs);line-height:1.6;text-align:justify;margin:0 0 6px}
+.sec p b{font-weight:400;color:var(--vs)}
+#ctl{flex:none;margin:0 12px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--bar);color:var(--barink);border:1.5px solid var(--gold);border-radius:32px;padding:4px 10px;height:60px;box-shadow:0 2px 8px #0003;white-space:nowrap}
+#ctl button{border:0;background:none;color:inherit;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#ctl .play{width:50px;height:50px;background:var(--btn);color:var(--btnink)}
+#ctl .sep{width:1px;height:26px;background:var(--gold);opacity:.6;margin:0 4px}
+#ctl small{font-size:13px;min-width:40px;text-align:center}
+#ctl .fz svg.i{width:30px;height:26px}
+#ctl .fz svg text{fill:currentColor;stroke:none;font-family:"Amiri Quran"}
+#ctl .fz{font-size:17px}
+.tabs button,.days button{display:flex;align-items:center;justify-content:center;padding-bottom:7px;line-height:1}
+.days button{padding-bottom:5px}
+#ctl small{padding-bottom:5px}
+#ctl .fz svg text{transform:translateY(-1px)}
+.top{gap:8px;margin-bottom:6px}.top .tabs{flex:1;margin:0}.tabs button{height:36px!important;font-size:18px!important}
+.ic{width:36px!important;height:36px!important;flex:none}svg.i{width:20px;height:20px}
+header{padding:8px 12px 2px}.days button{height:32px;font-size:13px}.days{padding-bottom:6px}
+#ctl{height:50px!important;margin-bottom:8px!important}#ctl button{width:38px!important;height:38px!important}#ctl .play{width:42px!important;height:42px!important}
+#ctl .fz svg.i{width:26px;height:22px}#scroll{inset:18px 17px!important;padding:8px 6px 24px!important}
+.cr{font-size:13px;text-align:center;opacity:.75;padding:18px 8px 30px;line-height:1.9}.cr a{color:var(--green)}
+</style></head><body><div id="app">
+<header><div class="top"><div class="tabs"><button id="tn">الليل</button><button id="td">النهار</button></div><button class="ic" id="theme" title="الوضع"></button></div>
+<div class="days" id="days"></div></header>
+<div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"></div>
+</div>
+<div id="ctl"><button id="fminus" class="fz" aria-label="أصغر"><svg class="i" viewBox="0 0 28 24"><text x="12" y="19" font-size="17" text-anchor="middle">أ</text><path d="M20 12h6"/></svg></button><button id="fplus" class="fz" aria-label="أكبر"><svg class="i" viewBox="0 0 28 24"><text x="11" y="20" font-size="22" text-anchor="middle">أ</text><path d="M20 12h6M23 9v6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small></div></div>
+<script src="data.js"></script>
+<script>
+const P=new URLSearchParams(location.search);
+const ST={get(k,d){try{const v=localStorage.getItem('awrad.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('awrad.'+k,JSON.stringify(v))}catch(e){}}};
+let day=P.has('day')?+P.get('day'):ST.get('day',0),part=P.get('part')||ST.get('part','night'),speed=ST.get('speed',3),run=false,fs=P.has('fs')?+P.get('fs'):ST.get('fs',24);
+if(P.has('dark')?P.get('dark'):ST.get('dark',matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark');
+const sc=document.getElementById('scroll');
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');ST.set('fs',fs)}
+const MOON=`<svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`,SUN=`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>`,PLAY=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>`,PAUSE=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg>`;
+function setTheme(){ST.set('dark',document.body.classList.contains('dark'));document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('dark')?'#0f1a16':'#1f5a3f';theme.innerHTML=document.body.classList.contains('dark')?SUN:MOON;drawFrame()}
+function setPlay(){play.innerHTML=run?PAUSE:PLAY}
+function drawFrame(){const f=document.getElementById('frame'),W=f.clientWidth,H=f.clientHeight,o=document.getElementById('orn');
+ const T=12,m=2; const inner=`M${m} ${m}H${W-m}V${H-m}H${m}Z M${m+T} ${m+T}V${H-m-T}H${W-m-T}V${m+T}Z`;
+ const R=(cx,cy)=>`<g transform="translate(${cx} ${cy})"><circle r="14" fill="var(--paper)" stroke="var(--gold)" stroke-width="1.8"/><circle r="11" fill="none" stroke="var(--green)" stroke-width="1.2"/><g fill="var(--green)"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><circle r="4.5" fill="var(--gold)"/><circle r="2" fill="var(--paper)"/>${[0,90,180,270].map(a=>`<path transform="rotate(${a}) translate(0 -16)" d="M0 -3 L2.2 0 L0 3 L-2.2 0Z" fill="var(--gold)"/>`).join('')}</g>`;
+ const M=(cx,cy,vert)=>`<g transform="translate(${cx} ${cy}) ${vert?'rotate(90)':''}"><path d="M-18 0 L-9 -6 H9 L18 0 L9 6 H-9Z" fill="var(--paper)" stroke="var(--gold)" stroke-width="1.6"/><path d="M-8 0 L0 -4 L8 0 L0 4Z" fill="var(--green)"/><circle r="2.2" fill="var(--gold)"/></g>`;
+ o.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ o.innerHTML=`<defs><pattern id="pt" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--band)"/><path d="M6 2 L10 6 L6 10 L2 6Z" fill="none" stroke="var(--gold)" stroke-width="1"/><circle cx="6" cy="6" r="1.5" fill="var(--green)"/></pattern></defs>
+ <path d="${inner}" fill="url(#pt)" fill-rule="evenodd"/>
+ <rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="none" stroke="var(--green)" stroke-width="3"/>
+ <rect x="${m+T}" y="${m+T}" width="${W-2*m-2*T}" height="${H-2*m-2*T}" fill="none" stroke="var(--green)" stroke-width="2"/>
+ <rect x="${m+T+3}" y="${m+T+3}" width="${W-2*m-2*T-6}" height="${H-2*m-2*T-6}" fill="none" stroke="var(--gold)" stroke-width="1"/>
+ ${M(W/2,m+T/2,0)}${M(W/2,H-m-T/2,0)}${M(m+T/2,H/2,1)}${M(W-m-T/2,H/2,1)}
+ ${R(m+T/2,m+T/2)}${R(W-m-T/2,m+T/2)}${R(m+T/2,H-m-T/2)}${R(W-m-T/2,H-m-T/2)}`}
+addEventListener('resize',drawFrame);
+const fx=n=>n.replace('الخميس','ال\u0640خميس');
+function render(keep){ST.set('day',day);ST.set('part',part);tn.className=part=='night'?'on':'';td.className=part=='day'?'on':'';
+ days.innerHTML=DATA.map((d,i)=>`<button class="${i==day?'on':''}" onclick="day=${i};render()">${fx(d.name)}</button>`).join('');
+ const t=(part=='night'?'ليلة ':'نهار ')+fx(DATA[day].name);
+ sc.innerHTML=`<div class="sec"><h2 style="font-size:calc(var(--fs) + 4px)">${t}</h2></div>`+DATA[day].parts[part].map(([h,L])=>`<div class="sec"><h2>${h}</h2>${L.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')+'<div class="cr">نص الآيات: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> · الخط: Amiri Quran · <a href="credits.html">التراخيص</a></div>';sc.scrollTop=0;pos=0}
+tn.onclick=()=>{part='night';render()};td.onclick=()=>{part='day';render()};
+theme.onclick=()=>{document.body.classList.toggle('dark');setTheme()};
+fminus.onclick=()=>{fs=Math.max(16,fs-2);applyFs()};fplus.onclick=()=>{fs=Math.min(40,fs+2);applyFs()};
+let pos=0,last=0,lock=null;
+function tick(t){if(run){const dt=Math.min(64,t-last);pos+=speed*10*dt/1000;const mx=sc.scrollHeight-sc.clientHeight;if(pos>=mx){pos=mx;run=false;setPlay()}sc.scrollTop=pos}last=t;requestAnimationFrame(tick)}
+sc.addEventListener('scroll',()=>{if(!run||Math.abs(sc.scrollTop-pos)>2)pos=sc.scrollTop;ST.set('sp.'+day+part,Math.round(sc.scrollTop))},{passive:true});
+sc.addEventListener('touchstart',()=>{pos=sc.scrollTop},{passive:true});
+async function wl(on){try{if(on&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen')}else if(lock){lock.release();lock=null}}catch(e){}}
+play.onclick=()=>{run=!run;pos=sc.scrollTop;setPlay();wl(run)};
+slow.onclick=()=>{speed=Math.max(1,speed-1);ST.set('speed',speed);spd.textContent='سرعة '+ar(speed)};
+fast.onclick=()=>{speed=Math.min(10,speed+1);ST.set('speed',speed);spd.textContent='سرعة '+ar(speed)};
+spd.textContent='سرعة '+ar(speed);applyFs();setTheme();render();{const sv=P.get('scroll')?+P.get('scroll'):ST.get('sp.'+day+part,0);requestAnimationFrame(()=>{sc.scrollTop=sv;pos=sv})}if(P.get('play')){run=true}setPlay();drawFrame();
+requestAnimationFrame(tick);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>
