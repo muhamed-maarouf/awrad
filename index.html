@@ -59,7 +59,7 @@ header{padding:8px 12px 2px}.days button{height:32px;font-size:13px}.days{paddin
 body.dark .sec h2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 9Q4.5 0 9 9T18 9M0 9Q4.5 18 9 9T18 9' fill='none' stroke='%232f6a4a' stroke-width='1'/%3E%3C/svg%3E"),var(--fl)}
 body.dark .sec h2::before,body.dark .sec h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='16' fill='none' stroke='%230b2a1b' stroke-width='1.2'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(0)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(45)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(90)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(135)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(180)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(225)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(270)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Cellipse rx='4.2' ry='7.4' cy='-8' transform='rotate(315)' fill='%23b8527c' stroke='%230b2a1b' stroke-width='.8'/%3E%3Ccircle r='4' fill='%23d7e6cf' stroke='%230b2a1b' stroke-width='.8'/%3E%3C/svg%3E")}
 .sp{color:var(--gold);font-size:.75em;margin:0 .3em}
-.sec h2 span{position:relative;z-index:1;background:var(--fl);padding:2px 24px;border-radius:12px;box-shadow:0 0 0 3px var(--fl)}
+.sec h2 span{white-space:nowrap;position:relative;z-index:1;background:var(--fl);padding:2px 14px;border-radius:12px;box-shadow:0 0 0 3px var(--fl)}
 header{padding:8px 8px 8px}
 .row{display:flex;align-items:center;gap:5px}
 .ic.sm{width:34px;height:34px;flex:none}.ic.sm svg.i{width:19px;height:19px}
@@ -78,7 +78,8 @@ let day=P.has('day')?+P.get('day'):ST.get('day',0),part=P.get('part')||ST.get('p
 if(P.has('dark')?P.get('dark'):ST.get('dark',matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark');
 const sc=document.getElementById('scroll');
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');ST.set('fs',fs)}
+function fitT(){document.querySelectorAll('#scroll h2').forEach(h=>{const sp=h.firstElementChild;if(!sp)return;sp.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const av=h.clientWidth-104-28;let n=0;while(sp.scrollWidth>av&&f>9&&n++<60){f-=.5;sp.style.fontSize=f+'px'}})}
+function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');ST.set('fs',fs);if(window.fitT&&typeof sc!=='undefined'&&sc)fitT()}
 const MOON=`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>`,SUN=MOON,NIGHT=`<svg class="i" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/><path d="M17.5 3.5v3M16 5h3"/></svg>`,DAYI=`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>`,PLAY=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>`,PAUSE=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg>`;
 function setTheme(){ST.set('dark',document.body.classList.contains('dark'));document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('dark')?'#0f1a16':'#1f5a3f';theme.innerHTML=document.body.classList.contains('dark')?SUN:MOON;drawFrame()}
 function setPlay(){play.innerHTML=run?PAUSE:PLAY}
@@ -93,12 +94,12 @@ function drawFrame(){const f=document.getElementById('frame'),W=f.clientWidth,H=
  <rect x="${K+2.5}" y="${K+2.5}" width="${W-2*K-5}" height="${H-2*K-5}" fill="none" stroke="var(--fp)" stroke-width="2"/>
  <rect x="${K+4.5}" y="${K+4.5}" width="${W-2*K-9}" height="${H-2*K-9}" fill="none" stroke="var(--fd)" stroke-width="1"/>
  ${[[m,m],[W-m-T,m],[m,H-m-T],[W-m-T,H-m-T]].map(([x,y])=>`<rect x="${x}" y="${y}" width="${T}" height="${T}" fill="var(--fg)" stroke="var(--fd)" stroke-width="1.6"/><rect x="${x+2.5}" y="${y+2.5}" width="${T-5}" height="${T-5}" fill="none" stroke="var(--fw)" stroke-width=".9"/>${flower(x+T/2,y+T/2,6.4)}`).join('')}`}
-addEventListener('resize',drawFrame);
+addEventListener('resize',()=>{drawFrame();fitT()});if(document.fonts)document.fonts.ready.then(()=>fitT());
 const SH=['أحد','اثنين','ثلاث','أربعاء','خميس','جمعة','سبت'];const fx=n=>n.replace('الخميس','ال\u0640خميس');
 function render(keep){ST.set('day',day);ST.set('part',part);ptg.innerHTML=part=='night'?NIGHT:DAYI;ptg.title=part=='night'?'ليل':'نهار';
  days.innerHTML=DATA.map((d,i)=>`<button class="${i==day?'on':''}" onclick="day=${i};render()">${SH[i]}</button>`).join('');
  const t=(part=='night'?'ليلة ':'نهار ')+fx(DATA[day].name);
- sc.innerHTML=`<div class="sec"><h2 style="font-size:calc(var(--fs) + 4px)"><span>${t}</span></h2></div>`+DATA[day].parts[part].map(([h,L])=>`<div class="sec"><h2><span>${h}</span></h2><p>${L.join(' <span class="sp">۞</span> ')}</p></div>`).join('')+'<div class="cr">نص الآيات: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> · الخط: Amiri Quran · <a href="credits.html">التراخيص</a></div>';sc.scrollTop=0;pos=0}
+ sc.innerHTML=`<div class="sec"><h2 style="font-size:calc(var(--fs) + 4px)"><span>${t}</span></h2></div>`+DATA[day].parts[part].map(([h,L])=>`<div class="sec"><h2><span>${h}</span></h2><p>${L.join(' <span class="sp">۞</span> ')}</p></div>`).join('')+'<div class="cr">نص الآيات: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> · الخط: Amiri Quran · <a href="credits.html">التراخيص</a></div>';sc.scrollTop=0;pos=0;fitT()}
 ptg.onclick=()=>{part=part=='night'?'day':'night';render()};
 theme.onclick=()=>{document.body.classList.toggle('dark');setTheme()};
 fminus.onclick=()=>{fs=Math.max(16,fs-2);applyFs()};fplus.onclick=()=>{fs=Math.min(40,fs+2);applyFs()};
