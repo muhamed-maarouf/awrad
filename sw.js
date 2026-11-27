@@ -1,4 +1,4 @@
-const V='awrad-v22',D='data.js?v=19',F=['./','index.html',D,'AmiriQuran.ttf','ArefRuqaa-Bold.ttf','ReemKufi.ttf','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','credits.html','OFL.txt','OFL-ArefRuqaa.txt','OFL-ReemKufi.txt'];
+const V='awrad-v23',D='data.js?v=19',F=['./','index.html',D,'AmiriQuran.ttf','ArefRuqaa-Bold.ttf','ReemKufi.ttf','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','credits.html','OFL.txt','OFL-ArefRuqaa.txt','OFL-ReemKufi.txt'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const net=(r,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no('timeout'),ms);fetch(r,{cache:'no-cache'}).then(x=>{clearTimeout(t);x.ok?ok(x):no('bad')},e=>{clearTimeout(t);no(e)})});
