@@ -84,23 +84,30 @@ header{padding:8px 8px 8px}
 #ctl button{width:36px!important;height:36px!important}
 #ctl .play{width:34px!important;height:34px!important}
 #info{width:18px;height:18px;font-size:11px;line-height:16px}
+
+.ld{text-align:center;padding:40px 12px;color:var(--green);font-size:18px}
 </style></head><body><div id="app">
 <header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button></div></header>
-<div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"></div>
+<div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"><div class="ld" id="ld">جارٍ التحميل…</div></div>
 </div>
-<div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true">أ</span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص">i</a></div></div>
-<script src="data.js"></script>
+<div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true">أ</span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 18">i</a></div></div>
+<script>var BUILD='18';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>function showErr(){var e=document.getElementById("ld")||document.getElementById("scroll");if(e){e.className="ld";e.innerHTML='تعذّر تحميل النص.<br><button onclick="location.reload()" style="margin-top:12px;font:inherit;padding:8px 22px;border-radius:20px;border:1.5px solid #a57c2b;background:#f8f0da;color:#1f5a3f">إعادة المحاولة</button>'}}</script>
+<script src="data.js?v=18" onerror="showErr()"></script>
 <script>
+if(typeof DATA==='undefined'||!DATA.length){showErr();throw new Error('no data')}
 const P=new URLSearchParams(location.search);
 const ST={get(k,d){try{const v=localStorage.getItem('awrad.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('awrad.'+k,JSON.stringify(v))}catch(e){}}};
 const CAIRO={lat:30.0444,lon:31.2357};
 function prayerMs(y,m,d){const rad=Math.PI/180,jd=Date.UTC(y,m-1,d,12)/864e5+2440587.5,n=jd-2451545,L=(280.46+.9856474*n)%360,g=((357.528+.9856003*n)%360)*rad,lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,eps=(23.439-4e-7*n)*rad,dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),eqt=((L*rad-ra)/rad+540)%360-180,noon=12-CAIRO.lon/15-eqt/15,la=CAIRO.lat*rad,ha=a=>Math.acos((Math.sin(a)-Math.sin(la)*Math.sin(dec))/(Math.cos(la)*Math.cos(dec)))/rad/15,fajr=noon-ha(-19.5*rad),asr=noon+ha(Math.atan(1/(1+Math.tan(Math.abs(la-dec)))) ),t=h=>Date.UTC(y,m-1,d)+h*36e5;return{fajr:t(fajr),asr:t(asr)}}
 
 const NIGHT_BELONGS_TO_SAME_WEEKDAY=false;
-function autoSlot(now){const f=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric',weekday:'short'}).formatToParts(now),g=t=>f.find(x=>x.type==t).value,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),p=prayerMs(+g('year'),+g('month'),+g('day'));
- if(now<p.fajr)return NIGHT_BELONGS_TO_SAME_WEEKDAY?{day:(wd+6)%7,part:'night'}:{day:wd,part:'night'};
- if(now<p.asr)return{day:wd,part:'day'};
- return NIGHT_BELONGS_TO_SAME_WEEKDAY?{day:wd,part:'night'}:{day:(wd+1)%7,part:'night'}}
+function cairoYMD(now){try{const f=new Intl.DateTimeFormat('en-US-u-nu-latn',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now),g=t=>+f.find(x=>x.type==t).value,y=g('year'),m=g('month'),d=g('day');if(y>2000&&m>=1&&m<=12&&d>=1&&d<=31)return[y,m,d]}catch(e){}const x=new Date(now+2*36e5);return[x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()]}
+function autoSlot(now){const[y,m,d]=cairoYMD(now),wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();let p=prayerMs(y,m,d);if(!(isFinite(p.fajr)&&isFinite(p.asr)))p={fajr:Date.UTC(y,m-1,d,3),asr:Date.UTC(y,m-1,d,13,30)};
+ let r;if(now<p.fajr)r=NIGHT_BELONGS_TO_SAME_WEEKDAY?{day:(wd+6)%7,part:'night'}:{day:wd,part:'night'};
+ else if(now<p.asr)r={day:wd,part:'day'};
+ else r=NIGHT_BELONGS_TO_SAME_WEEKDAY?{day:wd,part:'night'}:{day:(wd+1)%7,part:'night'};
+ if(!(r.day>=0&&r.day<7))r={day:0,part:'night'};return r}
 let day=P.has('day')?+P.get('day'):ST.get('day',0),part=P.get('part')||ST.get('part','night'),speed=ST.get('speed',3),run=false,fs=P.has('fs')?+P.get('fs'):ST.get('fs',24);
 if(P.has('dark')?P.get('dark'):ST.get('dark',matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark');
 if(!P.has('day')&&!P.has('part')){const a=autoSlot(Date.now());day=a.day;part=a.part}
@@ -143,5 +150,5 @@ fast.onclick=()=>{speed=Math.min(10,speed+1);ST.set('speed',speed);spd.textConte
 spd.textContent='سرعة '+ar(speed);applyFs();setTheme();render();{const L0=ST.get('last',null),same=L0&&L0.day==day&&L0.part==part&&Date.now()-L0.t<108e5;const sv=P.get('scroll')?+P.get('scroll'):(same?ST.get('sp.'+day+part,0):0);requestAnimationFrame(()=>{sc.scrollTop=sv;pos=sv})}if(P.get('play')){run=true}setPlay();drawFrame();
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>18e5&&!run&&!P.has('day')){const a=autoSlot(Date.now());if(a.day!=day||a.part!=part){day=a.day;part=a.part;render()}}});
 requestAnimationFrame(tick);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!run){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{})}
 </script></body></html>
