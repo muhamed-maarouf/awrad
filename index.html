@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الأوراد</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f5a3f">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -70,11 +70,16 @@ header{padding:8px 8px 8px}
 #ctl .fz{background:var(--btn)!important;color:var(--btnink)!important;width:42px!important;height:42px!important}
 #ctl .fz svg.i{width:28px;height:28px}
 #ctl .fz svg text{fill:currentColor}#ctl .fz svg path{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+
+#ctl .play svg.pi{width:24px;height:24px;display:block;stroke:none;fill:currentColor;overflow:visible}
+#ctl .play svg.pi path{fill:currentColor!important;stroke:none!important}
+#ctl .play .pau{display:none}#ctl .play.on .pau{display:inline}#ctl .play.on .tri{display:none}
+#ctl .fc{flex:none;width:42px;height:42px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font:400 24px/1 "Amiri Quran",serif;padding-bottom:5px;box-sizing:border-box}
 </style></head><body><div id="app">
 <header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button></div></header>
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"></div>
 </div>
-<div id="ctl"><button id="fminus" class="fz" aria-label="أصغر"><svg class="i" viewBox="0 0 26 26"><text x="10" y="19" font-size="16" text-anchor="middle">أ</text><path d="M17 13h6"/></svg></button><button id="fplus" class="fz" aria-label="أكبر"><svg class="i" viewBox="0 0 26 26"><text x="9.5" y="22" font-size="23" text-anchor="middle">أ</text><path d="M17 13h6M20 10v6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص">i</a></div></div>
+<div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true">أ</span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص">i</a></div></div>
 <script src="data.js"></script>
 <script>
 const P=new URLSearchParams(location.search);
@@ -96,7 +101,7 @@ function fitT(){document.querySelectorAll('#scroll h2').forEach(h=>{const sp=h.f
 function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');ST.set('fs',fs);if(window.fitT&&typeof sc!=='undefined'&&sc)fitT()}
 const MOON=`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>`,SUN=MOON,NIGHT=`<svg class="i" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/><path d="M17.5 3.5v3M16 5h3"/></svg>`,DAYI=`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>`,PLAY=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>`,PAUSE=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg>`;
 function setTheme(){ST.set('dark',document.body.classList.contains('dark'));document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('dark')?'#0f1a16':'#1f5a3f';theme.innerHTML=document.body.classList.contains('dark')?SUN:MOON;drawFrame()}
-function setPlay(){play.innerHTML=run?PAUSE:PLAY}
+function setPlay(){play.classList.toggle('on',!!run);play.setAttribute('aria-label',run?'إيقاف':'تشغيل')}
 function drawFrame(){const f=document.getElementById('frame'),W=f.clientWidth,H=f.clientHeight,o=document.getElementById('orn');
  const T=18,m=2,K=T+m;
  const flower=(cx,cy,r)=>`<g transform="translate(${cx} ${cy})">${[0,60,120,180,240,300].map(a=>`<ellipse rx="${r*.36}" ry="${r*.62}" cy="${-r*.55}" transform="rotate(${a})" fill="var(--fp)" stroke="var(--fd)" stroke-width=".6"/>`).join('')}<circle r="${r*.3}" fill="var(--fw)" stroke="var(--fd)" stroke-width=".5"/></g>`;
