@@ -75,6 +75,15 @@ header{padding:8px 8px 8px}
 #ctl .play svg.pi path{fill:currentColor!important;stroke:none!important}
 #ctl .play .pau{display:none}#ctl .play.on .pau{display:inline}#ctl .play.on .tri{display:none}
 #ctl .fc{flex:none;width:42px;height:42px;border-radius:50%;background:var(--btn);color:var(--btnink);display:flex;align-items:center;justify-content:center;font:400 24px/1 "Amiri Quran",serif;padding-bottom:5px;box-sizing:border-box}
+
+#ctl{height:42px!important;margin-bottom:8px!important;padding:2px 10px!important}
+#ctl .play{width:34px!important;height:34px!important;position:relative}
+#ctl .play::after{content:"";position:absolute;inset:-6px}
+#ctl .play svg.pi{width:19px;height:19px}
+#ctl .fc{width:34px;height:34px;font-size:20px;padding-bottom:4px}
+#ctl button{width:36px!important;height:36px!important}
+#ctl .play{width:34px!important;height:34px!important}
+#info{width:18px;height:18px;font-size:11px;line-height:16px}
 </style></head><body><div id="app">
 <header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button></div></header>
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"></div>
