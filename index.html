@@ -99,7 +99,7 @@ const SH=['أحد','اثنين','ثلاث','أربعاء','خميس','جمعة',
 function render(keep){ST.set('day',day);ST.set('part',part);ptg.innerHTML=part=='night'?NIGHT:DAYI;ptg.title=part=='night'?'ليل':'نهار';
  days.innerHTML=DATA.map((d,i)=>`<button class="${i==day?'on':''}" onclick="day=${i};render()">${SH[i]}</button>`).join('');
  const t=(part=='night'?'ليلة ':'نهار ')+fx(DATA[day].name);
- sc.innerHTML=`<div class="sec"><h2 style="font-size:calc(var(--fs) + 4px)"><span>${t}</span></h2></div>`+DATA[day].parts[part].map(([h,L])=>`<div class="sec"><h2><span>${h}</span></h2><p>${L.join(' <span class="sp">۞</span> ')}</p></div>`).join('')+'<div class="cr">نص الآيات: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> · الخط: Amiri Quran · <a href="credits.html">التراخيص</a></div>';sc.scrollTop=0;pos=0;fitT()}
+ sc.innerHTML=`<div class="sec"><h2 style="font-size:calc(var(--fs) + 4px)"><span>${t}</span></h2></div>`+DATA[day].parts[part].map(([h,L])=>`<div class="sec"><h2><span>${h}</span></h2><p>${L.join(h=='الصلوات'?' ':' <span class="sp">۞</span> ')}</p></div>`).join('')+'<div class="cr">نص الآيات: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> · الخط: Amiri Quran · <a href="credits.html">التراخيص</a></div>';sc.scrollTop=0;pos=0;fitT()}
 ptg.onclick=()=>{part=part=='night'?'day':'night';render()};
 theme.onclick=()=>{document.body.classList.toggle('dark');setTheme()};
 fminus.onclick=()=>{fs=Math.max(16,fs-2);applyFs()};fplus.onclick=()=>{fs=Math.min(40,fs+2);applyFs()};
