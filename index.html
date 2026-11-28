@@ -51,6 +51,11 @@ header{padding:8px 12px 2px}.days button{height:32px;font-size:13px}.days{paddin
 #ctl{height:50px!important;margin-bottom:8px!important}#ctl button{width:38px!important;height:38px!important}#ctl .play{width:42px!important;height:42px!important}
 #ctl .fz svg.i{width:26px;height:22px}#scroll{inset:24px 22px!important;padding:8px 6px 36px!important}
 .cr{font-size:13px;text-align:center;opacity:.75;padding:18px 8px 30px;line-height:1.9}.cr a{color:var(--green)}
+@font-face{font-family:"R-Naskh";src:url(FontNaskh.ttf);font-display:swap}
+@font-face{font-family:"R-Sch";src:url(FontScheherazade.ttf);font-display:swap}
+@font-face{font-family:"R-Lateef";src:url(FontLateef.ttf);font-display:swap;size-adjust:130%}
+@font-face{font-family:"R-Sans";src:url(FontSans.ttf);font-display:swap;size-adjust:94%}
+@font-face{font-family:"R-Taj";src:url(FontTajawal.ttf);font-display:swap;size-adjust:98%}
 @font-face{font-family:"Reem Kufi";src:url(ReemKufi.ttf);font-weight:400 700;font-display:block}
 @font-face{font-family:"Aref Ruqaa";src:url(ArefRuqaa-Bold.ttf);font-weight:700;font-display:block}
 .sec h2{display:flex;align-items:center;justify-content:center;gap:0;min-height:50px;padding:6px 52px;margin:10px 0 12px;color:var(--ink);font-family:"Aref Ruqaa","Amiri Quran",serif;font-weight:700;font-size:26px;text-align:center;line-height:1.3;position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M0 9Q4.5 0 9 9T18 9M0 9Q4.5 18 9 9T18 9' fill='none' stroke='%238cc79a' stroke-width='1'/%3E%3C/svg%3E") ,var(--fl);border:2px solid var(--fd);border-radius:3px;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3.5px var(--fg),inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--fd)}
@@ -102,12 +107,30 @@ header{padding:8px 8px 8px}
 .sec h2.cr .ti b{font-weight:700}.sec h2.cr .ti i{font-style:normal;color:var(--gold);font-size:.8em}
 .sec h2.cr .ti b.kuf{font-family:"Reem Kufi","Aref Ruqaa",sans-serif}
 .tb{margin:2px 0 6px}
+
+.sec p{font-family:var(--rf,"Amiri Quran",serif)}
+.sec p b{font-family:"Amiri Quran",serif}
+#ctl{padding:2px 8px!important;height:40px!important}
+#ctl button{width:31px!important;height:31px!important}
+#ctl .play{width:31px!important;height:31px!important}
+#ctl .play svg.pi{width:17px;height:17px}
+#ctl .fc{width:31px;height:31px;font-size:18px;padding-bottom:3px}
+#ctl .fp{border:0;font:400 15px/1 "Amiri Quran",serif;padding:0 0 3px;cursor:pointer;background:var(--btn)!important;color:var(--btnink)!important;width:31px!important;height:31px!important;border-radius:50%}
+#ctl small{min-width:34px;font-size:12px}
+#ctl .sep{margin:0 2px}
+#info{width:16px;height:16px;font-size:10px;line-height:14px}
+#fpop{position:absolute;z-index:20;right:14px;bottom:56px;background:var(--paper);color:var(--ink);border:2px solid var(--gold);border-radius:14px;box-shadow:0 4px 16px #0005;padding:4px;display:none;min-width:150px}
+#fpop.on{display:block}
+#fpop button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;color:inherit;font-size:22px;line-height:1.3;padding:5px 12px;border-radius:10px;text-align:right;direction:rtl}
+#fpop button.sel{background:var(--band)}
+#fpop button i{font-style:normal;color:var(--gold);font-size:16px;visibility:hidden}
+#fpop button.sel i{visibility:visible}
 </style></head><body><div id="app">
 <header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button></div></header>
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"><div class="ld" id="ld">جارٍ التحميل…</div></div>
 </div>
-<div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true">أ</span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 26">i</a></div></div>
-<script>var BUILD='26';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<div id="fpop" role="menu"></div><div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true">أ</span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><button class="fp" id="fpick" aria-label="نوع الخط" aria-haspopup="true">خط</button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 27">i</a></div></div>
+<script>var BUILD='27';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>function showErr(){var e=document.getElementById("ld")||document.getElementById("scroll");if(e){e.className="ld";e.innerHTML='تعذّر تحميل النص.<br><button onclick="location.reload()" style="margin-top:12px;font:inherit;padding:8px 22px;border-radius:20px;border:1.5px solid #a57c2b;background:#f8f0da;color:#1f5a3f">إعادة المحاولة</button>'}}</script>
 <script src="data.js?v=19" onerror="showErr()"></script>
 <script>
@@ -170,4 +193,14 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const had
 
 ;(function(){var v=document.querySelector('meta[name=viewport]'),c=v&&v.content;function chk(){var vv=window.visualViewport;if(vv&&vv.scale>1.02&&v){v.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';setTimeout(function(){v.content=c},60)}}
 if(window.visualViewport)visualViewport.addEventListener('resize',chk);document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()})})();
+
+;(function(){var FL=[["amiri", "أميري قرآن", "\"Amiri Quran\",serif"], ["naskh", "نسخ", "\"R-Naskh\",\"Amiri Quran\",serif"], ["sch", "شهرزاد", "\"R-Sch\",\"Amiri Quran\",serif"], ["lateef", "لطيف", "\"R-Lateef\",\"Amiri Quran\",serif"], ["sans", "عصري", "\"R-Sans\",\"Amiri Quran\",sans-serif"], ["taj", "تجوال", "\"R-Taj\",\"Amiri Quran\",sans-serif"]],pop=document.getElementById('fpop'),btn=document.getElementById('fpick'),cur=ST.get('font','amiri');
+function find(k){for(var i=0;i<FL.length;i++)if(FL[i][0]==k)return FL[i];return FL[0]}
+function apply(k){var f=find(k);cur=f[0];document.documentElement.style.setProperty('--rf',f[2]);ST.set('font',cur);if(window.fitT)fitT()}
+function build(){pop.innerHTML=FL.map(function(f){return '<button role="menuitem" data-k="'+f[0]+'" class="'+(f[0]==cur?'sel':'')+'" style="font-family:'+f[2].replace(/"/g,"'")+'"><span>'+f[1]+'</span><i>✓</i></button>'}).join('')}
+btn.onclick=function(e){e.stopPropagation();build();pop.classList.toggle('on')};
+pop.onclick=function(e){var b=e.target.closest('button');if(!b)return;apply(b.getAttribute('data-k'));build();pop.classList.remove('on')};
+document.addEventListener('click',function(e){if(!pop.contains(e.target))pop.classList.remove('on')});
+apply(cur);if(document.fonts&&document.fonts.load){document.fonts.load('24px "R-Naskh"').catch(function(){})}
+})();
 </script></body></html>
