@@ -154,12 +154,17 @@ body.dark #ctl .fc,body.dark #ctl .fp,body.dark #ctl .play{box-shadow:inset 0 0 
 #info{opacity:.85;color:#f3dfa0;border:1.3px solid #d9b45faa;display:flex;align-items:center;justify-content:center;padding:0;font:0/0 serif}
 #info svg{width:60%;height:60%;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
 #info svg circle{fill:currentColor;stroke:none}
+
+.ck{border-radius:7px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s}
+.ck.on{background:rgba(165,124,43,.15)}
+body.dark .ck.on{background:rgba(201,162,74,.17)}
+#ctl .play.busy{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
 </style></head><body><div id="app">
 <header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button></div></header>
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"><div class="ld" id="ld">جارٍ التحميل…</div></div>
 </div>
-<div id="fpop" role="menu"></div><div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M2.5 19.5L8.5 5l6 14.5M4.6 14.5h7.8"/><path d="M15.5 19.5l3.5-8.5 3.5 8.5M16.9 16.6h4.2" stroke-width="1.6"/></svg></span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><button class="fp" id="fpick" aria-label="نوع الخط" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M5.5 6.5V5h13v1.5M12 5v14M9 19h6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 31"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a></div></div>
-<script>var BUILD='31';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<div id="fpop" role="menu"></div><div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M2.5 19.5L8.5 5l6 14.5M4.6 14.5h7.8"/><path d="M15.5 19.5l3.5-8.5 3.5 8.5M16.9 16.6h4.2" stroke-width="1.6"/></svg></span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><button class="fp" id="fpick" aria-label="نوع الخط" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M5.5 6.5V5h13v1.5M12 5v14M9 19h6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 32"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a></div></div>
+<script>var BUILD='32';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>function showErr(){var e=document.getElementById("ld")||document.getElementById("scroll");if(e){e.className="ld";e.innerHTML='تعذّر تحميل النص.<br><button onclick="location.reload()" style="margin-top:12px;font:inherit;padding:8px 22px;border-radius:20px;border:1.5px solid #a57c2b;background:#f8f0da;color:#1f5a3f">إعادة المحاولة</button>'}}</script>
 <script src="data.js?v=20" onerror="showErr()"></script>
 <script>
@@ -185,7 +190,7 @@ function fitT(){document.querySelectorAll('#scroll h2.cr').forEach(h=>{const sp=
 function applyFs(){document.documentElement.style.setProperty('--fs',fs+'px');ST.set('fs',fs);if(window.fitT&&typeof sc!=='undefined'&&sc)fitT()}
 const MOON=`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>`,SUN=MOON,NIGHT=`<svg class="i" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/><path d="M17.5 3.5v3M16 5h3"/></svg>`,DAYI=`<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>`,PLAY=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>`,PAUSE=`<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg>`;
 function setTheme(){ST.set('dark',document.body.classList.contains('dark'));document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('dark')?'#0f1a16':'#1f5a3f';theme.innerHTML=document.body.classList.contains('dark')?SUN:MOON;drawFrame()}
-function setPlay(){play.classList.toggle('on',!!run);play.setAttribute('aria-label',run?'إيقاف':'تشغيل')}
+function setPlay(){var on=!!(run||(typeof aPlaying!=='undefined'&&aPlaying));play.classList.toggle('on',on);play.setAttribute('aria-label',on?'إيقاف':'تشغيل')}
 function drawFrame(){const f=document.getElementById('frame'),W=f.clientWidth,H=f.clientHeight,o=document.getElementById('orn');
  const T=12,m=2,K=T+m;
  const flower=(cx,cy,r)=>`<g transform="translate(${cx} ${cy})">${[0,60,120,180,240,300].map(a=>`<ellipse rx="${r*.36}" ry="${r*.62}" cy="${-r*.55}" transform="rotate(${a})" fill="var(--fp)" stroke="var(--fd)" stroke-width=".6"/>`).join('')}<circle r="${r*.3}" fill="var(--fw)" stroke="var(--fd)" stroke-width=".5"/></g>`;
@@ -200,10 +205,10 @@ function drawFrame(){const f=document.getElementById('frame'),W=f.clientWidth,H=
  ${[[m,m],[W-m-T,m],[m,H-m-T],[W-m-T,H-m-T]].map(([x,y])=>`<rect x="${x}" y="${y}" width="${T}" height="${T}" fill="var(--fg)" stroke="var(--fd)" stroke-width="1.6"/><rect x="${x+2.5}" y="${y+2.5}" width="${T-5}" height="${T-5}" fill="none" stroke="var(--fw)" stroke-width=".9"/>${flower(x+T/2,y+T/2,6.4)}`).join('')}`}
 addEventListener('resize',()=>{drawFrame();fitT()});if(document.fonts)document.fonts.ready.then(()=>fitT());
 const SH=['أحد','اثنين','ثلاث','أربعاء','خميس','جمعة','سبت'];const fx=n=>n.replace('الخميس','ال\u0640خميس');
-function render(keep){ST.set('day',day);ST.set('part',part);ptg.innerHTML=part=='night'?NIGHT:DAYI;ptg.title=part=='night'?'ليل':'نهار';
+function render(keep){stopAudio();fb=false;SA=[];ST.set('day',day);ST.set('part',part);ptg.innerHTML=part=='night'?NIGHT:DAYI;ptg.title=part=='night'?'ليل':'نهار';
  days.innerHTML=DATA.map((d,i)=>`<button class="${i==day?'on':''}" onclick="day=${i};render()">${SH[i]}</button>`).join('');
  const t=(part=='night'?'ليلة ':'نهار ')+fx(DATA[day].name);
- sc.innerHTML=DATA[day].parts[part].map(([h,L],ix)=>`<div class="sec"><div class="tb"><h2 class="cr wide"><span class="ti">${ix?'':`<b class="kuf">${t}</b><i>۞</i>`}<b>${h}</b></span></h2></div><p>${L.join(h=='الصلوات'?' ':' <span class="sp">۞</span> ')}</p></div>`).join('');sc.scrollTop=0;pos=0;fitT()}
+ sc.innerHTML=DATA[day].parts[part].map(([h,L],ix)=>`<div class="sec"><div class="tb"><h2 class="cr wide"><span class="ti">${ix?'':`<b class="kuf">${t}</b><i>۞</i>`}<b>${h}</b></span></h2></div><p>${wrap(L,ix).join(h=='الصلوات'?' ':' <span class="sp">۞</span> ')}</p></div>`).join('');sc.scrollTop=0;pos=0;fitT();lab()}
 ptg.onclick=()=>{part=part=='night'?'day':'night';render()};
 theme.onclick=()=>{document.body.classList.toggle('dark');setTheme()};
 fminus.onclick=()=>{fs=Math.max(16,fs-2);applyFs()};fplus.onclick=()=>{fs=Math.min(40,fs+2);applyFs()};
@@ -212,11 +217,42 @@ function tick(t){if(run){const dt=Math.min(64,t-last);pos+=speed*10*dt/1000;cons
 sc.addEventListener('scroll',()=>{if(!run||Math.abs(sc.scrollTop-pos)>2)pos=sc.scrollTop;ST.set('sp.'+day+part,Math.round(sc.scrollTop));ST.set('last',{day,part,t:Date.now()})},{passive:true});
 sc.addEventListener('touchstart',()=>{pos=sc.scrollTop},{passive:true});
 async function wl(on){try{if(on&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen')}else if(lock){lock.release();lock=null}}catch(e){}}
-play.onclick=()=>{run=!run;pos=sc.scrollTop;setPlay();wl(run)};
-slow.onclick=()=>{speed=Math.max(1,speed-1);ST.set('speed',speed);spd.textContent='سرعة '+ar(speed)};
-fast.onclick=()=>{speed=Math.min(10,speed+1);ST.set('speed',speed);spd.textContent='سرعة '+ar(speed)};
+
+/* audio sync (b32) */
+let M=null,SA=[],au=new Audio(),aSec=-1,aPlaying=false,aSess=false,aUrl=null,curEl=null,curK=-1,hold=0,fb=false;
+const RATES=[.75,.9,1,1.15,1.3,1.5];let arate=ST.get('arate',1),ari=RATES.indexOf(arate);if(ari<0){ari=2;arate=1}
+au.preload='auto';
+function wrap(L,ix){const g=M&&M.s[day+'|'+part+'|'+ix],G=g!=null&&M.g[g];if(!G||L.some((h,i)=>G.hl[i]!==h.length))return L;SA[ix]=g;
+ return L.map((h,i)=>{let o='';G.c.forEach((c,k)=>{if(c[0]===i)o+='<span class="ck" data-s="'+ix+'" data-k="'+k+'">'+h.slice(c[1],c[2])+'</span>'});return o||h})}
+function audioSlot(){return SA.some(x=>x!=null)&&!fb}
+function lab(){spd.textContent=audioSlot()?'صوت ×'+ar(String(arate)).replace('.','٫'):'سرعة '+ar(speed)}
+function stopAudio(){try{au.pause()}catch(e){}aPlaying=false;aSess=false;aSec=-1;curK=-1;if(curEl){curEl.classList.remove('on');curEl=null}if(aUrl){URL.revokeObjectURL(aUrl);aUrl=null}au.removeAttribute('src');try{au.load()}catch(e){}setPlay()}
+async function aLoad(ix){if(aSec===ix&&aUrl)return true;const g=SA[ix];play.classList.add('busy');
+ try{const r=await fetch('a/g'+String(g).padStart(2,'0')+'.ogg?v='+M.v);if(!r.ok)throw 0;const b=await r.blob();if(aUrl)URL.revokeObjectURL(aUrl);aUrl=URL.createObjectURL(b);au.src=aUrl;au.defaultPlaybackRate=arate;au.playbackRate=arate;aSec=ix;curK=-1;return true}catch(e){return false}finally{play.classList.remove('busy')}}
+function aFail(){fb=true;spd.textContent='الصوت غير متاح الآن';setTimeout(lab,2600);run=true;pos=sc.scrollTop;setPlay();wl(true)}
+async function aStart(ix,t0){const my=ix;if(!(await aLoad(ix))){aFail();return}
+ try{au.currentTime=t0||0;await au.play()}catch(e){aPlaying=false;setPlay();return}
+ aPlaying=true;aSess=true;setPlay();wl(true);meta(ix);loop()}
+function meta(ix){try{if('mediaSession' in navigator){const h=DATA[day].parts[part][ix][0];navigator.mediaSession.metadata=new MediaMetadata({title:h,artist:(part=='night'?'ليلة ':'نهار ')+DATA[day].name,album:'الأوراد'});navigator.mediaSession.setActionHandler('play',aToggle);navigator.mediaSession.setActionHandler('pause',aToggle)}}catch(e){}}
+function aToggle(){if(aPlaying){au.pause();aPlaying=false;setPlay();wl(false);return}
+ if(aSess&&aSec>=0){au.play().then(()=>{aPlaying=true;setPlay();wl(true);loop()},()=>{});return}
+ aStart(SA.findIndex(x=>x!=null),0)}
+au.addEventListener('ended',()=>{const n=SA.findIndex((x,i)=>i>aSec&&x!=null);if(n>=0)aStart(n,0);else{stopAudio();wl(false)}});
+function aRate(d){ari=Math.max(0,Math.min(RATES.length-1,ari+d));arate=RATES[ari];ST.set('arate',arate);au.defaultPlaybackRate=arate;au.playbackRate=arate;lab()}
+function loop(){if(!aPlaying)return;frame();requestAnimationFrame(loop)}
+function frame(){if(aSec<0||!M)return;const T=au.currentTime,G=M.g[SA[aSec]];if(!G)return;let k=0;for(let i=0;i<G.c.length;i++){if(T>=G.c[i][3])k=i;else break}
+ if(k!==curK||!curEl){curK=k;if(curEl)curEl.classList.remove('on');curEl=sc.querySelector('.ck[data-s="'+aSec+'"][data-k="'+k+'"]');if(curEl)curEl.classList.add('on')}
+ if(!curEl||Date.now()<hold)return;const c=G.c[k],fr=Math.max(0,Math.min(1,(T-c[3])/Math.max(.1,c[4]-c[3])));
+ const sr=sc.getBoundingClientRect(),rs=curEl.getClientRects();if(!rs.length)return;const top=rs[0].top-sr.top+sc.scrollTop,h=rs[rs.length-1].bottom-rs[0].top,V=sc.clientHeight;
+ let tg=h<=.7*V?top-.22*V:top+fr*h-.3*V;tg=Math.max(0,Math.min(sc.scrollHeight-V,tg));const d=tg-sc.scrollTop;if(Math.abs(d)>=1){sc.scrollTop=Math.round(sc.scrollTop+(d>0?Math.max(1,d*.1):Math.min(-1,d*.1)))}pos=sc.scrollTop}
+sc.addEventListener('touchstart',()=>{hold=Date.now()+5000},{passive:true});sc.addEventListener('wheel',()=>{hold=Date.now()+5000},{passive:true});
+sc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.ck');if(!t||!aSess)return;hold=0;const ix=+t.dataset.s,k=+t.dataset.k;aStart(ix,M.g[SA[ix]].c[k][3])});
+try{fetch('a/m.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;M=j;const sv=sc.scrollTop;render();sc.scrollTop=sv;pos=sv}).catch(()=>{})}catch(e){}
+play.onclick=()=>{if(audioSlot()){aToggle();return}run=!run;pos=sc.scrollTop;setPlay();wl(run)};
+slow.onclick=()=>{if(audioSlot()){aRate(-1);return}speed=Math.max(1,speed-1);ST.set('speed',speed);lab()};
+fast.onclick=()=>{if(audioSlot()){aRate(1);return}speed=Math.min(10,speed+1);ST.set('speed',speed);lab()};
 spd.textContent='سرعة '+ar(speed);applyFs();setTheme();render();{const L0=ST.get('last',null),same=L0&&L0.day==day&&L0.part==part&&Date.now()-L0.t<108e5;const sv=P.get('scroll')?+P.get('scroll'):(same?ST.get('sp.'+day+part,0):0);requestAnimationFrame(()=>{sc.scrollTop=sv;pos=sv})}if(P.get('play')){run=true}setPlay();drawFrame();
-let hid=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run)wl(true);if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>18e5&&!run&&!P.has('day')){const a=autoSlot(Date.now());if(a.day!=day||a.part!=part){day=a.day;part=a.part;render()}}});
+let hid=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(run||aPlaying))wl(true);if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>18e5&&!run&&!aPlaying&&!P.has('day')){const a=autoSlot(Date.now());if(a.day!=day||a.part!=part){day=a.day;part=a.part;render()}}});
 requestAnimationFrame(tick);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!run){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{})}
 
