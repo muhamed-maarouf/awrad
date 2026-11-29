@@ -159,12 +159,13 @@ body.dark #ctl .fc,body.dark #ctl .fp,body.dark #ctl .play{box-shadow:inset 0 0 
 .ck.on{background:rgba(165,124,43,.15)}
 body.dark .ck.on{background:rgba(201,162,74,.17)}
 #ctl .play.busy{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}
+#snd.act{background:linear-gradient(180deg,#d9b45f,#a57c2b)!important;border-color:#8a6420;color:#fffaf0}body.dark #snd.act{background:linear-gradient(180deg,#e2c06c,#b58d38)!important;border-color:#f0d98f;color:#10201a}
 </style></head><body><div id="app">
-<header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button></div></header>
+<header><div class="row"><button class="ic sm" id="ptg" aria-label="ليل / نهار"></button><div class="days" id="days"></div><button class="ic sm" id="theme" aria-label="الوضع"></button><button class="ic sm" id="snd" aria-label="الصوت" aria-pressed="false"></button></div></header>
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"><div class="ld" id="ld">جارٍ التحميل…</div></div>
 </div>
-<div id="fpop" role="menu"></div><div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M2.5 19.5L8.5 5l6 14.5M4.6 14.5h7.8"/><path d="M15.5 19.5l3.5-8.5 3.5 8.5M16.9 16.6h4.2" stroke-width="1.6"/></svg></span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><button class="fp" id="fpick" aria-label="نوع الخط" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M5.5 6.5V5h13v1.5M12 5v14M9 19h6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 33"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a></div></div>
-<script>var BUILD='33';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<div id="fpop" role="menu"></div><div id="ctl"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M2.5 19.5L8.5 5l6 14.5M4.6 14.5h7.8"/><path d="M15.5 19.5l3.5-8.5 3.5 8.5M16.9 16.6h4.2" stroke-width="1.6"/></svg></span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><button class="fp" id="fpick" aria-label="نوع الخط" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M5.5 6.5V5h13v1.5M12 5v14M9 19h6"/></svg></button><span class="sep"></span><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd">سرعة ٣</small><a id="info" href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 34"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a></div></div>
+<script>var BUILD='34';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>function showErr(){var e=document.getElementById("ld")||document.getElementById("scroll");if(e){e.className="ld";e.innerHTML='تعذّر تحميل النص.<br><button onclick="location.reload()" style="margin-top:12px;font:inherit;padding:8px 22px;border-radius:20px;border:1.5px solid #a57c2b;background:#f8f0da;color:#1f5a3f">إعادة المحاولة</button>'}}</script>
 <script src="data.js?v=20" onerror="showErr()"></script>
 <script>
@@ -224,12 +225,16 @@ const RATES=[.75,.9,1,1.15,1.3,1.5];let arate=ST.get('arate',1),ari=RATES.indexO
 au.preload='auto';
 function wrap(L,ix){const g=M&&M.s[day+'|'+part+'|'+ix],G=g!=null&&M.g[g];if(!G||L.some((h,i)=>G.hl[i]!==h.length))return L;SA[ix]=g;
  return L.map((h,i)=>{let o='';G.c.forEach((c,k)=>{if(c[0]===i)o+='<span class="ck" data-s="'+ix+'" data-k="'+k+'">'+h.slice(c[1],c[2])+'</span>'});return o||h})}
-function audioSlot(){return SA.some(x=>x!=null)&&!fb}
-function lab(){spd.textContent=audioSlot()?'صوت ×'+ar(String(arate)).replace('.','٫'):'سرعة '+ar(speed)}
+let soundOn=ST.get('snd',false);
+const SPK='<svg class="i" viewBox="0 0 24 24"><path d="M4.5 9.5h3.2L12 5.8v12.4l-4.3-3.7H4.5z" fill="currentColor" stroke-width="1.4"/>',SPON=SPK+'<path d="M15.6 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',SPOFF=SPK+'<path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>';
+function sndUI(){snd.innerHTML=soundOn?SPON:SPOFF;snd.classList.toggle('act',soundOn);snd.setAttribute('aria-pressed',soundOn);snd.title=soundOn?'الصوت يعمل':'بدون صوت'}
+function rateFor(){return Math.min(1.5,Math.max(.8,Math.round((1+(speed-3)*.1)*100)/100))}
+function audioSlot(){return soundOn&&SA.some(x=>x!=null)&&!fb}
+function lab(){spd.textContent='سرعة '+ar(speed);arate=rateFor();au.defaultPlaybackRate=arate;au.playbackRate=arate}
 function stopAudio(){try{au.pause()}catch(e){}aPlaying=false;aSess=false;aSec=-1;curK=-1;if(curEl){curEl.classList.remove('on');curEl=null}if(aUrl){URL.revokeObjectURL(aUrl);aUrl=null}au.removeAttribute('src');try{au.load()}catch(e){}setPlay()}
 async function aLoad(ix){if(aSec===ix&&aUrl)return true;const g=SA[ix];play.classList.add('busy');
- try{const r=await fetch('a/g'+String(g).padStart(2,'0')+'.ogg?v='+M.v);if(!r.ok)throw 0;const b=await r.blob();if(aUrl)URL.revokeObjectURL(aUrl);aUrl=URL.createObjectURL(b);au.src=aUrl;au.defaultPlaybackRate=arate;au.playbackRate=arate;aSec=ix;curK=-1;return true}catch(e){return false}finally{play.classList.remove('busy')}}
-function aFail(){fb=true;spd.textContent='الصوت غير متاح الآن';setTimeout(lab,2600);run=true;pos=sc.scrollTop;setPlay();wl(true)}
+ try{const r=await fetch('a/g'+String(g).padStart(2,'0')+'.ogg?v='+M.v);if(!r.ok)throw 0;const b=await r.blob();if(aUrl)URL.revokeObjectURL(aUrl);aUrl=URL.createObjectURL(b);au.src=aUrl;au.defaultPlaybackRate=rateFor();au.playbackRate=rateFor();aSec=ix;curK=-1;return true}catch(e){return false}finally{play.classList.remove('busy')}}
+function aFail(){fb=true;spd.textContent='الصوت غير متاح';setTimeout(lab,2600);run=true;pos=sc.scrollTop;setPlay();wl(true)}
 async function aStart(ix,t0){const my=ix;if(!(await aLoad(ix))){aFail();return}
  try{au.currentTime=t0||0;await au.play()}catch(e){aPlaying=false;setPlay();return}
  aPlaying=true;aSess=true;setPlay();wl(true);meta(ix);loop()}
@@ -238,7 +243,7 @@ function aToggle(){if(aPlaying){au.pause();aPlaying=false;setPlay();wl(false);re
  if(aSess&&aSec>=0){au.play().then(()=>{aPlaying=true;setPlay();wl(true);loop()},()=>{});return}
  aStart(SA.findIndex(x=>x!=null),0)}
 au.addEventListener('ended',()=>{const n=SA.findIndex((x,i)=>i>aSec&&x!=null);if(n>=0)aStart(n,0);else{stopAudio();wl(false)}});
-function aRate(d){ari=Math.max(0,Math.min(RATES.length-1,ari+d));arate=RATES[ari];ST.set('arate',arate);au.defaultPlaybackRate=arate;au.playbackRate=arate;lab()}
+snd.onclick=()=>{soundOn=!soundOn;ST.set('snd',soundOn);if(!soundOn&&(aPlaying||aSess)){stopAudio();wl(false)}else if(soundOn&&run){run=false;setPlay();wl(false)}sndUI();lab()};
 function loop(){if(!aPlaying)return;frame();requestAnimationFrame(loop)}
 function frame(){if(aSec<0||!M)return;const T=au.currentTime,G=M.g[SA[aSec]];if(!G)return;let k=0;for(let i=0;i<G.c.length;i++){if(T>=G.c[i][3])k=i;else break}
  if(k!==curK||!curEl){curK=k;if(curEl)curEl.classList.remove('on');curEl=sc.querySelector('.ck[data-s="'+aSec+'"][data-k="'+k+'"]');if(curEl)curEl.classList.add('on')}
@@ -249,9 +254,9 @@ sc.addEventListener('touchstart',()=>{hold=Date.now()+5000},{passive:true});sc.a
 sc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.ck');if(!t||!aSess)return;hold=0;const ix=+t.dataset.s,k=+t.dataset.k;aStart(ix,M.g[SA[ix]].c[k][3])});
 try{fetch('a/m.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;M=j;const sv=sc.scrollTop;render();sc.scrollTop=sv;pos=sv}).catch(()=>{})}catch(e){}
 play.onclick=()=>{if(audioSlot()){aToggle();return}run=!run;pos=sc.scrollTop;setPlay();wl(run)};
-slow.onclick=()=>{if(audioSlot()){aRate(-1);return}speed=Math.max(1,speed-1);ST.set('speed',speed);lab()};
-fast.onclick=()=>{if(audioSlot()){aRate(1);return}speed=Math.min(10,speed+1);ST.set('speed',speed);lab()};
-spd.textContent='سرعة '+ar(speed);applyFs();setTheme();render();{const L0=ST.get('last',null),same=L0&&L0.day==day&&L0.part==part&&Date.now()-L0.t<108e5;const sv=P.get('scroll')?+P.get('scroll'):(same?ST.get('sp.'+day+part,0):0);requestAnimationFrame(()=>{sc.scrollTop=sv;pos=sv})}if(P.get('play')){run=true}setPlay();drawFrame();
+slow.onclick=()=>{speed=Math.max(1,speed-1);ST.set('speed',speed);lab()};
+fast.onclick=()=>{speed=Math.min(10,speed+1);ST.set('speed',speed);lab()};
+sndUI();spd.textContent='سرعة '+ar(speed);applyFs();setTheme();render();{const L0=ST.get('last',null),same=L0&&L0.day==day&&L0.part==part&&Date.now()-L0.t<108e5;const sv=P.get('scroll')?+P.get('scroll'):(same?ST.get('sp.'+day+part,0):0);requestAnimationFrame(()=>{sc.scrollTop=sv;pos=sv})}if(P.get('play')){run=true}setPlay();drawFrame();
 let hid=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(run||aPlaying))wl(true);if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>18e5&&!run&&!aPlaying&&!P.has('day')){const a=autoSlot(Date.now());if(a.day!=day||a.part!=part){day=a.day;part=a.part;render()}}});
 requestAnimationFrame(tick);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!run){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update&&r.update()).catch(()=>{})}
