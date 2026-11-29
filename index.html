@@ -210,9 +210,9 @@ body.dark #info{color:#d9b45f!important;border-color:#d9b45f!important}
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"><div class="ld" id="ld">جارٍ التحميل…</div></div>
 </div>
 <div id="fpop" role="menu"></div><div id="ctl"><span class="grp" id="gf"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M2.5 19.5L8.5 5l6 14.5M4.6 14.5h7.8"/><path d="M15.5 19.5l3.5-8.5 3.5 8.5M16.9 16.6h4.2" stroke-width="1.6"/></svg></span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></span><span class="sep"></span><span class="grp" id="gs"><button class="ic sm sb" id="snd" aria-label="الصوت" aria-pressed="false"></button><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd" role="status" aria-label="السرعة">٣</small></span><span class="sep"></span><span class="grp" id="gt"><button id="fnext" aria-label="الخط التالي"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span id="fname"></span><button id="fprev" aria-label="الخط السابق"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></span></div></div>
-<a id="info"  href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 45"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a><script>var BUILD='45';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<a id="info"  href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 46"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a><script>var BUILD='46';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>function showErr(){var e=document.getElementById("ld")||document.getElementById("scroll");if(e){e.className="ld";e.innerHTML='تعذّر تحميل النص.<br><button onclick="location.reload()" style="margin-top:12px;font:inherit;padding:8px 22px;border-radius:20px;border:1.5px solid #a57c2b;background:#f8f0da;color:#1f5a3f">إعادة المحاولة</button>'}}</script>
-<script src="data.js?v=22" onerror="showErr()"></script>
+<script src="data.js?v=23" onerror="showErr()"></script>
 <script>
 if(typeof DATA==='undefined'||!DATA.length){showErr();throw new Error('no data')}
 const P=new URLSearchParams(location.search);
@@ -318,4 +318,19 @@ pop.onclick=function(e){var b=e.target.closest('button');if(!b)return;apply(b.ge
 document.addEventListener('click',function(e){if(!pop.contains(e.target))pop.classList.remove('on')});
 apply(cur);showN();if(document.fonts&&document.fonts.load){document.fonts.load('24px "R-Naskh"').catch(function(){})}
 })();
-</script></body></html>
+</script><script>
+/* Gap tuning: keeps the justified look but picks the word spacing per paragraph that leaves the least slack per line */
+(function(){var C=[-.06,-.14,-.22,-.30,-.02],T=0,busy=0;
+function lines(p){var lh=parseFloat(getComputedStyle(p).lineHeight)||38,r=document.createRange();r.selectNodeContents(p);var m={},W=p.clientWidth,k=[];
+ var rs=r.getClientRects();for(var i=0;i<rs.length;i++){var q=rs[i];if(q.width<1||q.height<4)continue;var t=Math.round((q.top+q.height/2)/lh);var o=m[t];if(!o){o=m[t]={a:q.left,b:q.right};k.push(t)}else{if(q.left<o.a)o.a=q.left;if(q.right>o.b)o.b=q.right}}
+ k.sort(function(x,y){return x-y});var s=0,n=k.length;for(var j=0;j<n-1;j++){var sl=Math.max(0,W-(m[k[j]].b-m[k[j]].a))/W;s+=sl*sl}return s}
+function run(){if(busy)return;var P=[].slice.call(document.querySelectorAll('#scroll .sec p'));if(!P.length)return;busy=1;
+ try{var best=P.map(function(){return[1e9,0]});P.forEach(function(p){p.style.textAlign='start';p.style.textAlignLast='start'});
+ C.forEach(function(c,ci){P.forEach(function(p){p.style.wordSpacing=c+'em'});P.forEach(function(p,i){var s=lines(p)-(ci==0?.0004:0);if(s<best[i][0]){best[i]=[s,ci]}})});
+ P.forEach(function(p,i){p.style.textAlign='';p.style.textAlignLast='';p.style.wordSpacing=C[best[i][1]]+'em'})}catch(e){}busy=0}
+function sched(){clearTimeout(T);T=setTimeout(run,60)}
+var f=window.fitT;window.fitT=function(){var r=f&&f.apply(this,arguments);sched();return r};
+var sc=document.getElementById('scroll');if(sc)new MutationObserver(sched).observe(sc,{childList:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched);sched()})();
+</script>
+</body></html>
