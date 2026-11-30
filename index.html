@@ -210,9 +210,9 @@ body.dark #info{color:#d9b45f!important;border-color:#d9b45f!important}
 <div id="frame"><div class="bgp"></div><svg class="orn" id="orn"></svg><div id="scroll"><div class="ld" id="ld">جارٍ التحميل…</div></div>
 </div>
 <div id="fpop" role="menu"></div><div id="ctl"><span class="grp" id="gf"><button id="fminus" aria-label="أصغر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="fc" id="fcirc" aria-hidden="true"><svg viewBox="0 0 26 24"><path d="M2.5 19.5L8.5 5l6 14.5M4.6 14.5h7.8"/><path d="M15.5 19.5l3.5-8.5 3.5 8.5M16.9 16.6h4.2" stroke-width="1.6"/></svg></span><button id="fplus" aria-label="أكبر"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></span><span class="sep"></span><span class="grp" id="gs"><button class="ic sm sb" id="snd" aria-label="الصوت" aria-pressed="false"></button><button id="slow" aria-label="أبطأ"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><button class="play" id="play" aria-label="تشغيل"><svg class="pi" viewBox="0 0 24 24" width="24" height="24"><path class="tri" d="M8 5l11 7-11 7z"/><path class="pau" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><button id="fast" aria-label="أسرع"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button><small id="spd" role="status" aria-label="السرعة">٣</small></span><span class="sep"></span><span class="grp" id="gt"><button id="fnext" aria-label="الخط التالي"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span id="fname"></span><button id="fprev" aria-label="الخط السابق"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></span></div></div>
-<a id="info"  href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 57"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a><script>var BUILD='57';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<a id="info"  href="credits.html" aria-label="معلومات وتراخيص" title="الإصدار 58"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.3" r="1.4"/><path d="M12 10.5v7"/></svg></a><script>var BUILD='58';(function(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.b&&j.b!==BUILD&&sessionStorage.getItem('awrad.rl')!==j.b){sessionStorage.setItem('awrad.rl',j.b);var q=new URLSearchParams(location.search);q.set('b',j.b);location.replace(location.pathname+'?'+q.toString()+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>function showErr(){var e=document.getElementById("ld")||document.getElementById("scroll");if(e){e.className="ld";e.innerHTML='تعذّر تحميل النص.<br><button onclick="location.reload()" style="margin-top:12px;font:inherit;padding:8px 22px;border-radius:20px;border:1.5px solid #a57c2b;background:#f8f0da;color:#1f5a3f">إعادة المحاولة</button>'}}</script>
-<script src="data.js?v=32" onerror="showErr()"></script>
+<script src="data.js?v=33" onerror="showErr()"></script>
 <script>
 if(typeof DATA==='undefined'||!DATA.length){showErr();throw new Error('no data')}
 const P=new URLSearchParams(location.search);
@@ -276,15 +276,20 @@ function sndUI(){snd.innerHTML=soundOn?SPON:SPOFF;snd.classList.toggle('act',sou
 function rateFor(){return Math.min(2,Math.max(.8,Math.round((1+(speed-3)/7)*100)/100))}
 function audioSlot(){return soundOn&&SA.some(x=>x!=null)&&!fb}
 function lab(){spd.textContent=ar(speed);arate=rateFor();au.defaultPlaybackRate=arate;au.playbackRate=arate}
-function stopAudio(){try{au.pause()}catch(e){}aPlaying=false;aSess=false;aSec=-1;curK=-1;if(curEl){curEl.classList.remove('on');curEl=null}if(aUrl){URL.revokeObjectURL(aUrl);aUrl=null}au.removeAttribute('src');try{au.load()}catch(e){}setPlay()}
-async function aLoad(ix){if(aSec===ix&&aUrl)return true;const g=SA[ix];play.classList.add('busy');
- try{const r=await fetch('a/g'+String(g).padStart(2,'0')+'.ogg?v='+M.v);if(!r.ok)throw 0;const b=await r.blob();if(aUrl)URL.revokeObjectURL(aUrl);aUrl=URL.createObjectURL(b);au.src=aUrl;au.defaultPlaybackRate=rateFor();au.playbackRate=rateFor();aSec=ix;curK=-1;return true}catch(e){return false}finally{play.classList.remove('busy')}}
+function stopAudio(){aTok++;try{au.pause()}catch(e){}aPlaying=false;aSess=false;aSec=-1;curK=-1;if(curEl){curEl.classList.remove('on');curEl=null}if(aUrl){URL.revokeObjectURL(aUrl);aUrl=null}au.removeAttribute('src');try{au.load()}catch(e){}setPlay()}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),once=(t,ev,ms)=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;t.removeEventListener(ev,f);clearTimeout(tm);r()}},tm=setTimeout(f,ms);t.addEventListener(ev,f)});
+const aU=g=>'a/g'+String(g).padStart(2,'0')+'.ogg?s='+((M.z&&M.z[g])||M.v);let aTok=0,dlRun=0,dlTry=0;
+async function aLoad(ix){if(aSec===ix&&aUrl)return true;const g=SA[ix];play.classList.add('busy');let tm;
+ try{const ac=new AbortController(),arm=()=>{clearTimeout(tm);tm=setTimeout(()=>ac.abort(),20000)};arm();
+  const r=await fetch(aU(g),{signal:ac.signal});if(!r.ok)throw 0;const tot=(M.z&&M.z[g])||+r.headers.get('content-length')||0,rd=r.body&&r.body.getReader();let b;
+  if(rd){const ch=[];let n=0;for(;;){const x=await rd.read();if(x.done)break;ch.push(x.value);n+=x.value.length;arm();if(tot)spd.textContent=ar(Math.min(99,Math.floor(n*100/tot)))+'٪'}b=new Blob(ch,{type:'audio/ogg'})}else b=await r.blob();
+  if(aUrl)URL.revokeObjectURL(aUrl);aUrl=URL.createObjectURL(b);au.src=aUrl;au.defaultPlaybackRate=rateFor();au.playbackRate=rateFor();aSec=ix;curK=-1;return true}catch(e){return false}finally{clearTimeout(tm);play.classList.remove('busy');lab()}}
 function aFail(){fb=true;spd.textContent='!';setTimeout(lab,2600);run=true;pos=sc.scrollTop;setPlay();wl(true)}
-async function aStart(ix,t0){const my=ix;if(!(await aLoad(ix))){aFail();return}
- try{au.currentTime=t0||0;await au.play()}catch(e){aPlaying=false;setPlay();return}
+async function aStart(ix,t0){const tok=++aTok;if(!(await aLoad(ix))){if(tok===aTok)aFail();return}if(tok!==aTok)return;
+ try{if(au.readyState<1)await once(au,'loadedmetadata',8000);if(t0>0){au.currentTime=t0;if(au.seeking)await once(au,'seeked',4000)}else au.currentTime=0;if(tok!==aTok)return;await au.play()}catch(e){aPlaying=false;setPlay();return}
  aPlaying=true;aSess=true;setPlay();wl(true);meta(ix);loop()}
 function meta(ix){try{if('mediaSession' in navigator){const h=DATA[day].parts[part][ix][0];navigator.mediaSession.metadata=new MediaMetadata({title:h,artist:(part=='night'?'ليلة ':'نهار ')+DATA[day].name,album:'الأوراد'});navigator.mediaSession.setActionHandler('play',aToggle);navigator.mediaSession.setActionHandler('pause',aToggle)}}catch(e){}}
-function aToggle(){if(aPlaying){au.pause();aPlaying=false;setPlay();wl(false);return}
+function aToggle(){if(play.classList.contains('busy'))return;if(aPlaying){au.pause();aPlaying=false;setPlay();wl(false);return}
  if(aSess&&aSec>=0){au.play().then(()=>{aPlaying=true;setPlay();wl(true);loop()},()=>{});return}
  aStart(...pickStart())}
 function pickStart(){const f0=SA.findIndex(x=>x!=null),cks=[...sc.querySelectorAll('.ck')];if(!cks.length||!M)return[f0,0];
@@ -306,7 +311,9 @@ function frame(){if(aSec<0||!M)return;const T=au.currentTime,G=M.g[SA[aSec]];if(
  let tg=h<=.7*V?top-.22*V:top+fr*h-.3*V;tg=Math.max(0,Math.min(sc.scrollHeight-V,tg));const d=tg-sc.scrollTop;if(Math.abs(d)>=1){sc.scrollTop=Math.round(sc.scrollTop+(d>0?Math.max(1,d*.1):Math.min(-1,d*.1)))}pos=sc.scrollTop}
 sc.addEventListener('touchstart',()=>{hold=Date.now()+5000},{passive:true});sc.addEventListener('wheel',()=>{hold=Date.now()+5000},{passive:true});
 sc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.ck');if(!t||!aSess)return;hold=0;const ix=+t.dataset.s,k=+t.dataset.k;aStart(ix,M.g[SA[ix]].c[k][3])});
-try{fetch('a/m.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;M=j;const sv=sc.scrollTop;render();sc.scrollTop=sv;pos=sv}).catch(()=>{})}catch(e){}
+function dlAll(){if(dlRun||!M||!M.z||!window.caches||!navigator.onLine||(navigator.connection&&navigator.connection.saveData))return;dlRun=1;(async()=>{let ok=1;try{const c=await caches.open('awrad-audio');for(const g of Object.keys(M.g)){while(aPlaying||play.classList.contains('busy'))await sleep(3000);const u=aU(g);if(await c.match(u))continue;const r=await fetch(u);if(!r.ok)throw 0;await r.arrayBuffer()}}catch(e){ok=0}dlRun=0;if(!ok&&dlTry++<6)setTimeout(dlAll,60000)})()}
+addEventListener('online',()=>{dlTry=0;dlAll()});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+try{fetch('a/m.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;M=j;const sv=sc.scrollTop;render();sc.scrollTop=sv;pos=sv;setTimeout(dlAll,4000)}).catch(()=>{})}catch(e){}
 play.onclick=()=>{if(audioSlot()){aToggle();return}run=!run;pos=sc.scrollTop;setPlay();wl(run)};
 slow.onclick=()=>{speed=Math.max(1,speed-1);ST.set('speed',speed);lab()};
 fast.onclick=()=>{speed=Math.min(10,speed+1);ST.set('speed',speed);lab()};
