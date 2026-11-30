@@ -3,7 +3,7 @@
 <p><a href="./">&larr; رجوع للأوراد</a></p>
 <div id="of" style="background:#fff8e6;border:1px solid #c9a24a;border-radius:10px;padding:10px 14px;margin:10px 0 18px;text-align:center"><div id="ofs">الصوت للأوفلاين: ...</div><button id="ofb" style="margin-top:8px;font:inherit;padding:6px 16px;border-radius:8px;border:1px solid #1f5a3f;background:#1f5a3f;color:#fff">تحميل الصوت الآن</button></div>
 <script>(function(){var s=document.getElementById('ofs'),b=document.getElementById('ofb'),run=0,ar=function(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})};
-function st(){if(!window.caches){s.textContent='المتصفح لا يدعم الحفظ للأوفلاين';b.style.display='none';return Promise.resolve()}return Promise.all([fetch('a/m.json?v=58').then(function(r){return r.json()}),caches.open('awrad-audio')]).then(function(x){var M=x[0],c=x[1],ks=Object.keys(M.g),n=0;return Promise.all(ks.map(function(g){return c.match('a/g'+('0'+g).slice(-2)+'.ogg?s='+M.z[g]).then(function(r){if(r)n++})})).then(function(){s.textContent='الصوت المحفوظ للأوفلاين: '+ar(n)+' من '+ar(ks.length);if(n==ks.length){b.style.display='none';s.textContent+=' (كامل)'}return{M:M,c:c,ks:ks}})}).catch(function(){s.textContent='يلزم اتصال بالإنترنت لمعرفة الحالة'})}
+function st(){if(!window.caches){s.textContent='المتصفح لا يدعم الحفظ للأوفلاين';b.style.display='none';return Promise.resolve()}return Promise.all([fetch('a/m.json?v=59').then(function(r){return r.json()}),caches.open('awrad-audio')]).then(function(x){var M=x[0],c=x[1],ks=Object.keys(M.g),n=0;return Promise.all(ks.map(function(g){return c.match('a/g'+('0'+g).slice(-2)+'.ogg?s='+M.z[g]).then(function(r){if(r)n++})})).then(function(){s.textContent='الصوت المحفوظ للأوفلاين: '+ar(n)+' من '+ar(ks.length);if(n==ks.length){b.style.display='none';s.textContent+=' (كامل)'}return{M:M,c:c,ks:ks}})}).catch(function(){s.textContent='يلزم اتصال بالإنترنت لمعرفة الحالة'})}
 b.onclick=function(){if(run)return;run=1;b.disabled=true;b.textContent='جاري التحميل...';st().then(function(o){if(!o)return;var i=0;(function nx(){if(i>=o.ks.length){run=0;b.disabled=false;b.textContent='تحميل الصوت الآن';st();return}var g=o.ks[i++],u='a/g'+('0'+g).slice(-2)+'.ogg?s='+o.M.z[g];o.c.match(u).then(function(r){return r||fetch(u).then(function(x){if(!x.ok)throw 0;return x.arrayBuffer()})}).then(function(){st();nx()},function(){run=0;b.disabled=false;b.textContent='تحميل الصوت الآن';s.textContent='انقطع التحميل، جرّب تاني'})})()})};
 st()})()</script>
 <h2>نص القرآن الكريم</h2>
@@ -211,7 +211,7 @@ RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES O
 LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
 WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR
 INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
-</pre><p style="text-align:center;opacity:.6;font-size:13px;margin:18px 0">رقم الإصدار: 58</p><h2>الخط: Reem Kufi (عناوين الدوائر)</h2><pre>Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi), with Reserved Font Name "Josefin Sans".
+</pre><p style="text-align:center;opacity:.6;font-size:13px;margin:18px 0">رقم الإصدار: 59</p><h2>الخط: Reem Kufi (عناوين الدوائر)</h2><pre>Copyright 2015-2022 The Reem Kufi Project Authors (https://github.com/aliftype/reem-kufi), with Reserved Font Name "Josefin Sans".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
